@@ -505,7 +505,19 @@
               QuizBank.textTranslation(`SSH intenta resolver bastion en el DNS público`, `SSH intenta resoldre bastion al DNS públic`),
               QuizBank.textTranslation(`SSH solo imprime la configuración calculada`, `SSH només imprimeix la configuració calculada`)], [0]),
             QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué directivas sustituyen a -p 2222, -i ~/.ssh/lab_bastion y alumno@?`, `Quines directives substituïxen -p 2222, -i ~/.ssh/lab_bastion i alumno@?`), [
-              `Port`, `IdentityFile`, `User`, `LocalForward`], [0, 1, 2])
+              `Port`, `IdentityFile`, `User`, `LocalForward`], [0, 1, 2]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué comando SSH sirve para comprobar la configuración calculada de un alias sin llegar a conectarse?`, `Quina ordre SSH servix per a comprovar la configuració calculada d'un àlies sense arribar a connectar-se?`), [
+              `ssh -G`, `ssh -v`, `ssh -N`, `ssh -T`], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`En el laboratorio, ¿qué servidor es el único visible desde fuera de la red interna?`, `Al laboratori, quin servidor és l'únic visible des de fora de la xarxa interna?`), [
+              QuizBank.textTranslation(`El bastión, publicado en 127.0.0.1:2222`, `El bastió, publicat a 127.0.0.1:2222`),
+              QuizBank.textTranslation(`web, publicado en 127.0.0.1:8080`, `web, publicat a 127.0.0.1:8080`),
+              QuizBank.textTranslation(`bd, publicado en el puerto 22`, `bd, publicat al port 22`),
+              QuizBank.textTranslation(`Los tres, cada uno en un puerto distinto`, `Els tres, cadascun en un port distint`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué es un bastión o jump host en una arquitectura SSH?`, `Què és un bastió o jump host en una arquitectura SSH?`), [
+              QuizBank.textTranslation(`Una única puerta de entrada vigilada para llegar a servidores internos no expuestos`, `Una única porta d'entrada vigilada per a arribar a servidors interns no exposats`),
+              QuizBank.textTranslation(`Un servidor de copias de seguridad`, `Un servidor de còpies de seguretat`),
+              QuizBank.textTranslation(`Un túnel que elimina el cifrado`, `Un túnel que elimina el xifratge`),
+              QuizBank.textTranslation(`Un alias que solo funciona con scp`, `Un àlies que només funciona amb scp`)], [0])
           ]},
 
           { id: 't5_2', name: QuizBank.textTranslation(`5.2 Claves por destino y orden de reglas`, `5.2 Claus per a cada destí i ordre de regles`), questions: [
@@ -545,7 +557,20 @@
               QuizBank.textTranslation(`La segunda conexión no pregunta nada porque el agente firma por ti`, `La segona connexió no pregunta res perquè l'agente firma per tu`),
               QuizBank.textTranslation(`La clave privada sigue cifrada en el disco`, `La clau privada continua xifrada al disc`),
               QuizBank.textTranslation(`ssh-add -l muestra la clave cargada y su comentario`, `ssh-add -l mostra la clau carregada i el seu comentari`),
-              QuizBank.textTranslation(`El agente copia la clave privada al servidor`, `L'agente copia la clau privada al servidor`)], [0, 1, 2, 3])
+              QuizBank.textTranslation(`El agente copia la clave privada al servidor`, `L'agente copia la clau privada al servidor`)], [0, 1, 2, 3]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué directivas de Host * mantienen viva una sesión SSH inactiva?`, `Quines directives de Host * mantenen viva una sessió SSH inactiva?`), [
+              `ServerAliveInterval 30`, `ServerAliveCountMax 3`, `AddKeysToAgent yes`, `IdentitiesOnly yes`], [0, 1],
+              QuizBank.textTranslation(`ServerAliveInterval envía señales cada 30 s y ServerAliveCountMax da la conexión por perdida tras 3 sin respuesta.`, `ServerAliveInterval envia senyals cada 30 s i ServerAliveCountMax dona la connexió per perduda després de 3 sense resposta.`)),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué regla sigue SSH al leer el fichero de configuración para cada directiva?`, `Quina regla seguix SSH en llegir el fitxer de configuració per a cada directiva?`), [
+              QuizBank.textTranslation(`Se queda con el primer valor encontrado en un bloque que coincida`, `Es queda amb el primer valor trobat en un bloc que coincidisca`),
+              QuizBank.textTranslation(`Se queda con el último valor encontrado`, `Es queda amb l'últim valor trobat`),
+              QuizBank.textTranslation(`Combina todos los valores encontrados en una lista`, `Combina tots els valors trobats en una llista`),
+              QuizBank.textTranslation(`Solo lee la directiva si está en Host *`, `Només llig la directiva si està en Host *`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué hace el servidor SSH con la clave pública que recibe en el laboratorio?`, `Què fa el servidor SSH amb la clau pública que rep al laboratori?`), [
+              QuizBank.textTranslation(`La guarda en ~/.ssh/authorized_keys para autorizar conexiones con la clave privada correspondiente`, `La guarda a ~/.ssh/authorized_keys per a autoritzar connexions amb la clau privada corresponent`),
+              QuizBank.textTranslation(`La copia al cliente para futuras conexiones`, `La copia al client per a futures connexions`),
+              QuizBank.textTranslation(`La convierte en clave privada`, `La convertix en clau privada`),
+              QuizBank.textTranslation(`La ignora si ya existe un authorized_keys`, `La ignora si ja existix un authorized_keys`)], [0])
           ]},
 
           { id: 't5_3', name: QuizBank.textTranslation(`5.3 ProxyJump y túneles locales`, `5.3 ProxyJump i túnels locals`), questions: [
@@ -595,7 +620,23 @@
               QuizBank.textTranslation(`Añadir panel9 a la línea Host web bd web-panel para heredar usuario, clave y ProxyJump`, `Afegir panel9 a la línia Host web bd web-panel per a heretar usuari, clau i ProxyJump`),
               QuizBank.textTranslation(`Crear un bloque Host panel9 con HostName web y LocalForward 9000 127.0.0.1:8000`, `Crear un bloc Host panel9 amb HostName web i LocalForward 9000 127.0.0.1:8000`),
               QuizBank.textTranslation(`Quitar ProxyJump del bloque de servidores internos`, `Traure ProxyJump del bloc de servidors interns`),
-              QuizBank.textTranslation(`Dejar el bloque web-panel exactamente como estaba`, `Deixar el bloc web-panel exactament com estava`)], [0, 1])
+              QuizBank.textTranslation(`Dejar el bloque web-panel exactamente como estaba`, `Deixar el bloc web-panel exactament com estava`)], [0, 1]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`Con ProxyJump, ¿por qué el nombre «web» lo resuelve el bastión y no tu equipo?`, `Amb ProxyJump, per què el nom «web» el resol el bastió i no el teu equip?`), [
+              QuizBank.textTranslation(`Porque es el bastión quien abre la conexión TCP hacia web:22`, `Perquè és el bastió qui obri la connexió TCP cap a web:22`),
+              QuizBank.textTranslation(`Porque el cliente SSH no tiene fichero /etc/hosts`, `Perquè el client SSH no té fitxer /etc/hosts`),
+              QuizBank.textTranslation(`Porque ProxyJump borra los nombres del DNS local`, `Perquè ProxyJump esborra els noms del DNS local`),
+              QuizBank.textTranslation(`Porque el bastión descifra la conexión final`, `Perquè el bastió descifra la connexió final`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Dónde escucha el panel interno de web y por qué no se ve desde tu equipo?`, `On escolta el panell intern de web i per què no es veu des del teu equip?`), [
+              QuizBank.textTranslation(`En su 127.0.0.1:8000; ni siquiera el bastión puede verlo y hace falta un túnel`, `En el seu 127.0.0.1:8000; ni tan sols el bastió pot veure'l i cal un túnel`),
+              QuizBank.textTranslation(`En 0.0.0.0:8000, pero lo bloquea el cortafuegos`, `En 0.0.0.0:8000, però el bloqueja el tallafocs`),
+              QuizBank.textTranslation(`En la IP pública del bastión`, `A la IP pública del bastió`),
+              QuizBank.textTranslation(`En el puerto 22 de tu equipo`, `Al port 22 del teu equip`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué ocurre si olvidas cerrar un túnel lanzado con ssh -fN y vuelves a abrirlo?`, `Què passa si oblides tancar un túnel llançat amb ssh -fN i el tornes a obrir?`), [
+              QuizBank.textTranslation(`Aparece Address already in use porque el puerto local sigue ocupado`, `Apareix Address already in use perquè el port local continua ocupat`),
+              QuizBank.textTranslation(`SSH reutiliza el túnel automáticamente`, `SSH reutilitza el túnel automàticament`),
+              QuizBank.textTranslation(`El segundo túnel sustituye al primero sin error`, `El segon túnel substitueix el primer sense error`),
+              QuizBank.textTranslation(`Se cierra el servidor web`, `Es tanca el servidor web`)], [0],
+              QuizBank.textTranslation(`Para localizarlo: pgrep -af web-panel y kill del PID.`, `Per a localitzar-lo: pgrep -af web-panel i kill del PID.`))
           ]},
 
           { id: 't5_4', name: QuizBank.textTranslation(`5.4 Include, herramientas y diagnóstico`, `5.4 Include, eines i diagnòstic`), questions: [
@@ -640,7 +681,26 @@
               QuizBank.textTranslation(`SSH no lee el fichero porque otros pueden modificarlo; chmod 600 lo arregla`, `SSH no llig el fitxer perquè altres poden modificar-lo; chmod 600 ho arregla`),
               QuizBank.textTranslation(`El servidor ha cambiado de huella`, `El servidor ha canviat d'huella`),
               QuizBank.textTranslation(`Falta la línea Include`, `Falta la línia Include`),
-              QuizBank.textTranslation(`La clave privada está caducada`, `La clau privada està caducada`)], [0])
+              QuizBank.textTranslation(`La clave privada está caducada`, `La clau privada està caducada`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué diferencia hay entre ssh -G y ssh -v?`, `Quina diferència hi ha entre ssh -G i ssh -v?`), [
+              QuizBank.textTranslation(`-G muestra la configuración calculada sin conectar; -v muestra la traza de una conexión real`, `-G mostra la configuració calculada sense connectar; -v mostra la traça d'una connexió real`),
+              QuizBank.textTranslation(`-G conecta y -v solo lee el fichero`, `-G connecta i -v només llig el fitxer`),
+              QuizBank.textTranslation(`Ambos abren una shell remota`, `Tots dos obrin una shell remota`),
+              QuizBank.textTranslation(`-v sirve para validar la sintaxis de sshd_config`, `-v servix per a validar la sintaxi de sshd_config`)], [0],
+              QuizBank.textTranslation(`Primero -G para revisar la configuración y después -v para ver qué ocurre al conectar.`, `Primer -G per a revisar la configuració i després -v per a vore què passa en connectar.`)),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué comando muestra la configuración efectiva que aplica el servidor sshd?`, `Quina ordre mostra la configuració efectiva que aplica el servidor sshd?`), [
+              `sudo sshd -T`, `ssh -G`, `sshd -v`, `ssh-keygen -T`], [0],
+              QuizBank.textTranslation(`sshd -t comprueba la sintaxis; sshd -T muestra la configuración efectiva.`, `sshd -t comprova la sintaxi; sshd -T mostra la configuració efectiva.`)),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Por qué los bloques Match de sshd_config se colocan al final?`, `Per què els blocs Match de sshd_config es col·loquen al final?`), [
+              QuizBank.textTranslation(`Porque afectan a todo lo que viene detrás hasta el siguiente Match`, `Perquè afecten tot el que ve darrere fins al següent Match`),
+              QuizBank.textTranslation(`Porque solo se leen si no hay ningún Host`, `Perquè només es lligen si no hi ha cap Host`),
+              QuizBank.textTranslation(`Porque SSH los ignora siempre`, `Perquè SSH els ignora sempre`),
+              QuizBank.textTranslation(`Porque deben ir antes que Include`, `Perquè han d'anar abans que Include`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`En el registro del servidor web, ¿qué dirección de origen aparece cuando entras con ProxyJump?`, `Al registre del servidor web, quina adreça d'origen apareix quan entres amb ProxyJump?`), [
+              QuizBank.textTranslation(`La del bastión, porque es él quien abre la conexión TCP hacia web`, `La del bastió, perquè és ell qui obri la connexió TCP cap a web`),
+              QuizBank.textTranslation(`Siempre la de tu equipo`, `Sempre la del teu equip`),
+              QuizBank.textTranslation(`La del servidor de bases de datos`, `La del servidor de bases de dades`),
+              QuizBank.textTranslation(`No aparece ninguna dirección`, `No apareix cap adreça`)], [0])
           ]},
 
           { id: 't5_5', name: QuizBank.textTranslation(`5.5 Huellas de host y seguridad`, `5.5 Huelles d'host i seguretat`), questions: [
@@ -671,7 +731,24 @@
               QuizBank.textTranslation(`Los contenedores se han recreado y generan claves de host nuevas al arrancar`, `Els contenidors s'han recreat i generen claus d'host noves en arrencar`),
               QuizBank.textTranslation(`Las claves privadas del alumno han cambiado`, `Les claus privades de l'alumne han canviat`),
               QuizBank.textTranslation(`known_hosts se ha borrado solo`, `known_hosts s'ha esborrat sol`),
-              QuizBank.textTranslation(`Docker Compose ha desactivado el servidor SSH`, `Docker Compose ha desactivat el servidor SSH`)], [0])
+              QuizBank.textTranslation(`Docker Compose ha desactivado el servidor SSH`, `Docker Compose ha desactivat el servidor SSH`)], [0]),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué identifica la clave de host de un servidor SSH?`, `Què identifica la clau d'host d'un servidor SSH?`), [
+              QuizBank.textTranslation(`La identidad del propio servidor, para detectar suplantaciones`, `La identitat del propi servidor, per a detectar suplantacions`),
+              QuizBank.textTranslation(`La identidad del usuario que se conecta`, `La identitat de l'usuari que es connecta`),
+              QuizBank.textTranslation(`El puerto local del cliente`, `El port local del client`),
+              QuizBank.textTranslation(`La contraseña del usuario remoto`, `La contrasenya de l'usuari remot`)], [0],
+              QuizBank.textTranslation(`Es distinta de las claves de usuario: el servidor la usa para demostrar que es él.`, `És distinta de les claus d'usuari: el servidor la usa per a demostrar que és ell.`)),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Por qué la entrada de known_hosts del bastión es [localhost]:2222 y no solo localhost?`, `Per què l'entrada de known_hosts del bastió és [localhost]:2222 i no només localhost?`), [
+              QuizBank.textTranslation(`Porque incluye el puerto cuando no es el 22 por defecto`, `Perquè inclou el port quan no és el 22 per defecte`),
+              QuizBank.textTranslation(`Porque localhost es una dirección IPv6`, `Perquè localhost és una adreça IPv6`),
+              QuizBank.textTranslation(`Porque el alias del config sustituye al nombre real`, `Perquè l'àlies del config substitueix el nom real`),
+              QuizBank.textTranslation(`Porque known_hosts guarda las claves privadas`, `Perquè known_hosts guarda les claus privades`)], [0],
+              QuizBank.textTranslation(`Por eso ssh-keygen -R localhost no borraría esa entrada.`, `Per això ssh-keygen -R localhost no esborraria eixa entrada.`)),
+            QuizBank.createQuestion(QuizBank.textTranslation(`¿Qué diferencia hay entre la clave de host y la clave de usuario en SSH?`, `Quina diferència hi ha entre la clau d'host i la clau d'usuari en SSH?`), [
+              QuizBank.textTranslation(`La de host identifica al servidor; la de usuario autentica al cliente`, `La d'host identifica el servidor; la d'usuari autentica el client`),
+              QuizBank.textTranslation(`Son la misma clave guardada en dos sitios`, `Són la mateixa clau guardada en dos llocs`),
+              QuizBank.textTranslation(`La de host se guarda en authorized_keys`, `La d'host es guarda a authorized_keys`),
+              QuizBank.textTranslation(`La de usuario se guarda en known_hosts`, `La d'usuari es guarda a known_hosts`)], [0])
           ]}
         ]
       }
